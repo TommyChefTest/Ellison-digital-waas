@@ -1,360 +1,602 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ellison Digital — WaaS Business Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  :root {
+    --gold: #C9A96E;
+    --gold-dark: #8B6914;
+    --ink: #1A1814;
+    --ink-mid: #3D3A34;
+    --ink-soft: #6B6760;
+    --parchment: #FAF8F4;
+    --parchment-mid: #F0EDE5;
+    --parchment-dark: #E2DDD2;
+    --white: #FFFFFF;
+    --green: #2D6A4F;
+    --green-bg: #EBF7F1;
+    --red: #A0290C;
+    --red-bg: #FDEEE9;
+    --blue: #1A4A7A;
+    --blue-bg: #E8F0FA;
+    --amber-bg: #FEF9E7;
+    --amber: #7D6608;
+    --border: #E2DDD2;
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--parchment);
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* ── TOP BAR ── */
+  .topbar {
+    background: var(--ink);
+    padding: 16px 24px 0;
+    position: sticky; top: 0; z-index: 50;
+  }
+  .brand {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: var(--gold);
+    font-size: 15px;
+    letter-spacing: .04em;
+    margin-bottom: 14px;
+  }
+  .tabs { display: flex; flex-wrap: wrap; gap: 2px; }
+  .tab {
+    padding: 9px 14px;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: .07em; text-transform: uppercase;
+    color: #a8a49e;
+    cursor: pointer;
+    border-radius: 6px 6px 0 0;
+    border: none; background: transparent;
+    transition: background .15s, color .15s;
+    user-select: none; white-space: nowrap;
+  }
+  .tab:hover { color: #e8d5b0; background: rgba(255,255,255,.08); }
+  .tab.on { color: var(--ink); background: var(--gold); font-weight: 700; }
 
-.topbar{background:#1A1814;padding:14px 18px 0;border-radius:var(--border-radius-lg) var(--border-radius-lg) 0 0}
-.brand{color:#C9A96E;font-size:14px;font-weight:500;letter-spacing:.04em;margin-bottom:12px}
-.tabs{display:flex;flex-wrap:wrap;gap:2px}
-.tab{
-  padding:8px 13px;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;
-  color:#a8a49e;cursor:pointer;border-radius:6px 6px 0 0;
-  background:transparent;border:none;transition:background .15s,color .15s;
-  user-select:none;white-space:nowrap;
-}
-.tab:hover{color:#e8d5b0;background:rgba(255,255,255,0.07)}
-.tab.on{color:#1A1814;background:#C9A96E;font-weight:600}
+  /* ── BODY ── */
+  .body {
+    border: 1.5px solid var(--gold);
+    border-top: none;
+    border-radius: 0 0 var(--radius) var(--radius);
+    padding: 28px 24px;
+    background: var(--white);
+    min-height: 500px;
+  }
+  .pane { display: none; }
+  .pane.on { display: block; }
 
-.body{
-  border:1px solid #C9A96E;border-top:none;
-  border-radius:0 0 var(--border-radius-lg) var(--border-radius-lg);
-  padding:22px 18px;
-  background:var(--color-background-primary);
-}
-.pane{display:none}.pane.on{display:block}
+  /* ── TYPE ── */
+  .eyebrow {
+    font-size: 10px; font-weight: 700;
+    letter-spacing: .2em; text-transform: uppercase;
+    color: var(--gold-dark); margin-bottom: 6px;
+  }
+  h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 22px; font-weight: 500;
+    color: var(--ink); margin-bottom: 12px; line-height: 1.2;
+  }
+  h3 { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+  p { font-size: 13px; color: var(--ink-mid); line-height: 1.7; margin-bottom: 10px; }
 
-.eyebrow{font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#8B6914;margin-bottom:5px}
-h2{font-size:19px;font-weight:500;color:var(--color-text-primary);margin-bottom:10px;line-height:1.25}
-h3{font-size:13px;font-weight:600;color:var(--color-text-primary);margin-bottom:7px}
-p{font-size:13px;color:var(--color-text-secondary);line-height:1.65;margin-bottom:9px}
+  /* ── LAYOUT ── */
+  .g2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .g3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .g4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
 
-.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
-.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
-.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+  /* ── CARDS ── */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+  .card-dim {
+    background: var(--parchment-mid);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+  .card-dark {
+    background: var(--ink);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    border-left: 4px solid var(--gold);
+  }
 
-.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:13px 15px}
-.card-dim{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:13px 15px}
-.card-dark{background:#1A1814;border-radius:var(--border-radius-lg);padding:16px 18px;border-left:3px solid #C9A96E}
+  /* ── METRICS ── */
+  .metric {
+    background: var(--parchment-mid);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+  }
+  .mv {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 24px; font-weight: 500; color: var(--ink);
+  }
+  .ml { font-size: 10px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .08em; margin-top: 3px; }
+  .ms { font-size: 11px; color: var(--green); margin-top: 4px; font-weight: 600; }
 
-.metric{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:11px 13px}
-.mv{font-size:21px;font-weight:500;color:var(--color-text-primary)}
-.ml{font-size:10px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.07em;margin-top:2px}
-.ms{font-size:11px;color:var(--color-text-success);margin-top:3px;font-weight:500}
+  /* ── TIERS ── */
+  .tier-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 18px 0 22px; }
+  .tier {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 16px;
+    position: relative;
+    transition: border-color .2s;
+  }
+  .tier:hover { border-color: var(--gold); }
+  .tier.best { border: 2px solid var(--gold); }
+  .tier-badge {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: var(--gold); color: var(--ink);
+    font-size: 10px; font-weight: 700;
+    padding: 3px 12px; border-radius: 20px;
+    letter-spacing: .09em; text-transform: uppercase; white-space: nowrap;
+  }
+  .tcat { font-size: 10px; text-transform: uppercase; letter-spacing: .16em; color: var(--gold-dark); font-weight: 700; margin-bottom: 5px; }
+  .tprice { font-family: 'Playfair Display', Georgia, serif; font-size: 28px; font-weight: 500; color: var(--ink); margin-bottom: 3px; line-height: 1; }
+  .tprice span { font-size: 13px; font-family: 'Inter', sans-serif; font-weight: 400; color: var(--ink-soft); }
+  .ttag { font-size: 12px; color: var(--ink-soft); margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--border); line-height: 1.5; }
+  .tier ul { list-style: none; }
+  .tier li { font-size: 12px; color: var(--ink-mid); padding: 4px 0; display: flex; gap: 7px; align-items: flex-start; line-height: 1.5; }
+  .tier li::before { content: '—'; color: var(--gold); font-weight: 700; flex-shrink: 0; }
+  .tfoot { display: flex; justify-content: space-between; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 11px; color: var(--ink-soft); }
+  .pos { color: var(--green); font-weight: 600; }
+  .neg { color: var(--red); font-weight: 500; }
 
-.tier{background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:14px;position:relative}
-.tier.best{border:2px solid #C9A96E}
-.tbadge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:#C9A96E;color:#1A1814;font-size:10px;font-weight:600;padding:2px 11px;border-radius:20px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
-.tcat{font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:#8B6914;font-weight:600;margin-bottom:4px}
-.tprice{font-size:24px;font-weight:500;color:var(--color-text-primary);margin-bottom:2px;line-height:1}
-.tprice span{font-size:12px;font-weight:400;color:var(--color-text-secondary)}
-.ttag{font-size:12px;color:var(--color-text-secondary);margin-bottom:10px;padding-bottom:10px;border-bottom:0.5px solid var(--color-border-tertiary);line-height:1.5}
-.tier ul{list-style:none}
-.tier li{font-size:12px;color:var(--color-text-secondary);padding:3px 0;display:flex;gap:6px;align-items:flex-start;line-height:1.5}
-.tier li::before{content:'—';color:#C9A96E;flex-shrink:0;font-weight:600}
-.tfoot{display:flex;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:0.5px solid var(--color-border-tertiary);font-size:11px;color:var(--color-text-secondary)}
-.pos{color:var(--color-text-success);font-weight:500}
-.neg{color:var(--color-text-danger)}
+  /* ── STEPS ── */
+  .step { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--parchment-dark); }
+  .step:last-child { border-bottom: none; }
+  .snum {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--ink); color: var(--gold);
+    font-size: 13px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .stit { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .sdsc { font-size: 12px; color: var(--ink-soft); line-height: 1.6; margin-bottom: 7px; }
+  .ow { display: inline-flex; align-items: center; font-size: 10px; font-weight: 700; padding: 2px 9px; border-radius: 20px; text-transform: uppercase; letter-spacing: .07em; margin-right: 5px; }
+  .ot { background: var(--blue-bg); color: var(--blue); }
+  .oi { background: var(--green-bg); color: var(--green); }
+  .stime { font-size: 10px; color: var(--ink-soft); flex-shrink: 0; margin-left: auto; padding-top: 4px; white-space: nowrap; }
 
-.step{display:flex;gap:11px;padding:11px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
-.step:last-child{border-bottom:none}
-.snum{width:28px;height:28px;border-radius:50%;background:#1A1814;color:#C9A96E;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
-.stit{font-size:13px;font-weight:600;color:var(--color-text-primary);margin-bottom:3px}
-.sdsc{font-size:12px;color:var(--color-text-secondary);line-height:1.55;margin-bottom:5px}
-.ow{display:inline-flex;align-items:center;font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:.06em;margin-right:4px}
-.ot{background:var(--color-background-info);color:var(--color-text-info)}
-.oi{background:var(--color-background-success);color:var(--color-text-success)}
-.stime{font-size:10px;color:var(--color-text-secondary);flex-shrink:0;margin-left:auto;padding-top:3px;white-space:nowrap}
+  /* ── STACK ── */
+  .scat { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .13em; color: var(--gold-dark); margin: 16px 0 8px; }
+  .srow { display: flex; flex-wrap: wrap; gap: 8px; }
+  .si { background: var(--parchment-mid); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 13px; }
+  .sn { font-size: 12px; font-weight: 600; color: var(--ink); }
+  .sc { font-size: 11px; color: var(--ink-soft); margin-top: 2px; }
 
-.scat{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:#8B6914;margin:13px 0 6px}
-.srow{display:flex;flex-wrap:wrap;gap:7px}
-.si{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:8px 11px}
-.sn{font-size:12px;font-weight:500;color:var(--color-text-primary)}
-.sc{font-size:11px;color:var(--color-text-secondary);margin-top:1px}
+  /* ── TABLE ── */
+  .ft { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .ft th { text-align: left; padding: 8px 10px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-soft); border-bottom: 1px solid var(--border); background: var(--parchment-mid); }
+  .ft td { padding: 10px 10px; border-bottom: 1px solid var(--parchment-dark); color: var(--ink-mid); }
+  .ft .tot td { background: var(--parchment-mid); font-weight: 600; color: var(--ink); border-top: 2px solid var(--border); }
 
-.ft{width:100%;border-collapse:collapse;font-size:12px}
-.ft th{text-align:left;padding:6px 9px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--color-text-secondary);border-bottom:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary)}
-.ft td{padding:8px 9px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-secondary)}
-.ft .tot td{background:var(--color-background-secondary);font-weight:500;color:var(--color-text-primary);border-top:1px solid var(--color-border-secondary)}
+  /* ── RISK ── */
+  .risk { display: flex; gap: 10px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--parchment-dark); }
+  .risk:last-child { border-bottom: none; }
+  .rb { font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 20px; white-space: nowrap; flex-shrink: 0; letter-spacing: .06em; text-transform: uppercase; }
+  .rh { background: var(--red-bg); color: var(--red); }
+  .rm { background: var(--amber-bg); color: var(--amber); }
+  .rl { background: var(--green-bg); color: var(--green); }
+  .rtit { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .rdsc { font-size: 12px; color: var(--ink-soft); margin-top: 3px; line-height: 1.55; }
 
-.risk{display:flex;gap:9px;align-items:flex-start;padding:9px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
-.risk:last-child{border-bottom:none}
-.rb{font-size:10px;font-weight:600;padding:3px 8px;border-radius:20px;white-space:nowrap;flex-shrink:0;letter-spacing:.05em}
-.rh{background:var(--color-background-danger);color:var(--color-text-danger)}
-.rm{background:var(--color-background-warning);color:var(--color-text-warning)}
-.rl{background:var(--color-background-success);color:var(--color-text-success)}
-.rtit{font-size:12px;font-weight:500;color:var(--color-text-primary)}
-.rdsc{font-size:11px;color:var(--color-text-secondary);margin-top:2px;line-height:1.5}
+  /* ── OFFER ITEMS ── */
+  .o-item { display: flex; gap: 12px; padding: 12px 14px; border-radius: var(--radius-sm); background: rgba(255,255,255,.07); margin-bottom: 8px; border-left: 3px solid var(--gold); }
+  .o-item:last-child { margin-bottom: 0; }
+  .onum { font-family: 'Playfair Display', Georgia, serif; font-size: 18px; color: var(--gold); flex-shrink: 0; line-height: 1.3; }
+  .otit { font-size: 12px; font-weight: 600; color: #fff; }
+  .odsc { font-size: 11px; color: rgba(255,255,255,.6); margin-top: 3px; line-height: 1.55; }
 
-.oi2{background:var(--color-background-info);border:0.5px solid var(--color-border-info);border-radius:var(--border-radius-lg);padding:13px 15px}
-.o-item{display:flex;gap:11px;padding:10px 12px;border-radius:var(--border-radius-md);background:rgba(255,255,255,0.06);margin-bottom:7px;border-left:3px solid #C9A96E}
-.onum{font-size:15px;font-weight:600;color:#C9A96E;flex-shrink:0;line-height:1.4}
-.otit{font-size:12px;font-weight:600;color:#fff}
-.odsc{font-size:11px;color:rgba(255,255,255,0.6);margin-top:2px;line-height:1.5}
+  /* ── SALES SCRIPT ── */
+  .scr { background: var(--parchment-mid); border-radius: var(--radius-sm); padding: 16px 18px; border-left: 4px solid var(--gold); font-size: 13px; font-style: italic; color: var(--ink-mid); line-height: 1.8; margin-top: 12px; }
+  .scr strong { font-style: normal; color: var(--ink); }
 
-.scr{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:13px 15px;border-left:3px solid #C9A96E;font-size:12px;font-style:italic;color:var(--color-text-secondary);line-height:1.7;margin-top:10px}
-.scr strong{font-style:normal;color:var(--color-text-primary)}
+  /* ── TARGETS ── */
+  .tgt { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
+  .ti { font-size: 10px; text-transform: uppercase; letter-spacing: .13em; color: var(--gold-dark); font-weight: 700; margin-bottom: 3px; }
+  .tb { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .tp { font-size: 12px; color: var(--ink-soft); margin-bottom: 8px; line-height: 1.55; }
+  .tpr { font-size: 12px; font-weight: 600; color: var(--green); }
 
-.tgt{background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:11px 13px}
-.ti{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:#8B6914;font-weight:600;margin-bottom:2px}
-.tb{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:3px}
-.tp{font-size:11px;color:var(--color-text-secondary);margin-bottom:6px;line-height:1.5}
-.tpr{font-size:11px;font-weight:500;color:var(--color-text-success)}
+  /* ── ROADMAP ── */
+  .rmp { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; display: grid; grid-template-columns: 100px 1fr; gap: 14px; margin-bottom: 10px; }
+  .rmt { font-family: 'Playfair Display', Georgia, serif; font-size: 16px; font-weight: 500; color: var(--gold-dark); }
+  .rmg { font-size: 11px; color: var(--ink-soft); margin-top: 2px; }
+  .rml { list-style: none; }
+  .rml li { font-size: 12px; color: var(--ink-mid); padding: 3px 0; display: flex; gap: 7px; line-height: 1.55; }
+  .rml li::before { content: '›'; color: var(--gold); font-size: 15px; line-height: 1.4; flex-shrink: 0; }
 
-.rmp{background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:13px 15px;display:grid;grid-template-columns:90px 1fr;gap:12px;margin-bottom:9px}
-.rmt{font-size:14px;font-weight:500;color:#8B6914}
-.rmg{font-size:11px;color:var(--color-text-secondary);margin-top:1px}
-.rml{list-style:none}
-.rml li{font-size:12px;color:var(--color-text-secondary);padding:2px 0;display:flex;gap:6px;line-height:1.5}
-.rml li::before{content:'›';color:#C9A96E;font-size:14px;flex-shrink:0;line-height:1.4}
+  /* ── SECTION DIVIDER ── */
+  .divider { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .13em; color: var(--ink-soft); margin: 18px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
 
-.cw{position:relative;width:100%;height:250px;margin-top:14px}
-.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--color-text-secondary);margin-bottom:6px}
-.ld{width:9px;height:9px;border-radius:2px;flex-shrink:0;display:inline-block}
+  /* ── INFO BOX ── */
+  .infobox { background: var(--blue-bg); border: 1px solid #b5d4f4; border-radius: var(--radius); padding: 16px 18px; }
+  .infobox h3 { color: var(--blue); margin-bottom: 8px; }
+  .infobox ol { list-style: none; }
+  .infobox li { font-size: 12px; color: var(--ink-mid); padding: 4px 0; display: flex; gap: 8px; line-height: 1.55; }
+  .infobox li span.n { color: var(--blue); font-weight: 700; flex-shrink: 0; }
 
-.section-divider{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--color-text-secondary);margin:14px 0 7px;padding-bottom:4px;border-bottom:0.5px solid var(--color-border-tertiary)}
+  /* ── CHART ── */
+  .cw { position: relative; width: 100%; height: 260px; margin-top: 16px; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 11px; color: var(--ink-soft); margin-bottom: 8px; }
+  .ld { width: 10px; height: 10px; border-radius: 2px; display: inline-block; vertical-align: middle; margin-right: 4px; }
+
+  /* ── ADDONS ── */
+  .addon { font-size: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .addon:last-child { border-bottom: none; }
+  .addon .an { font-weight: 600; color: var(--ink); }
+  .addon .ac { color: var(--ink-soft); font-size: 11px; }
+  .addon .ap { color: var(--green); font-weight: 600; margin-top: 2px; }
+
+  @media (max-width: 600px) {
+    .topbar { padding: 14px 14px 0; }
+    .body { padding: 20px 14px; }
+    .tab { padding: 8px 10px; font-size: 10px; }
+    .rmp { grid-template-columns: 1fr; }
+    h2 { font-size: 18px; }
+  }
 </style>
-
-<h2 class="sr-only">WaaS Business Plan — Ellison Digital, Scottsdale luxury market, tabbed interactive document</h2>
+</head>
+<body>
 
 <div class="topbar">
   <div class="brand">Ellison Digital — WaaS Business Plan</div>
   <div class="tabs">
-    <div class="tab on"  onclick="sw('overview',this)">Overview</div>
-    <div class="tab"     onclick="sw('pricing',this)">Pricing</div>
-    <div class="tab"     onclick="sw('team',this)">Team</div>
-    <div class="tab"     onclick="sw('workflow',this)">Workflow</div>
-    <div class="tab"     onclick="sw('tech',this)">Tech Stack</div>
-    <div class="tab"     onclick="sw('financials',this)">Financials</div>
-    <div class="tab"     onclick="sw('hormozi',this)">Hormozi Offer</div>
-    <div class="tab"     onclick="sw('targets',this)">Targets</div>
-    <div class="tab"     onclick="sw('roadmap',this)">Roadmap</div>
+    <button class="tab on"  onclick="sw('overview',this)">Overview</button>
+    <button class="tab"     onclick="sw('pricing',this)">Pricing</button>
+    <button class="tab"     onclick="sw('team',this)">Team</button>
+    <button class="tab"     onclick="sw('workflow',this)">Workflow</button>
+    <button class="tab"     onclick="sw('tech',this)">Tech Stack</button>
+    <button class="tab"     onclick="sw('financials',this)">Financials</button>
+    <button class="tab"     onclick="sw('hormozi',this)">Hormozi Offer</button>
+    <button class="tab"     onclick="sw('targets',this)">Targets</button>
+    <button class="tab"     onclick="sw('roadmap',this)">Roadmap</button>
   </div>
 </div>
 
 <div class="body">
 
-<div id="p-overview" class="pane on">
-  <div class="eyebrow">Executive summary</div>
-  <h2>The opportunity</h2>
-  <p>Scottsdale, AZ is the #1 destination for millionaire migration in the US. The luxury ecosystem — med-spas, wealth advisors, custom home builders, boutique fitness, high-end real estate — is packed with business owners sitting on premium brands with amateur digital presence.</p>
-  <p>Tommy owns revenue and the CS layer. The IT partner owns technical infrastructure. Claude handles 70–80% of content generation and maintenance. Together, the margin profile rivals software.</p>
-  <div class="g4" style="margin:14px 0">
-    <div class="metric"><div class="mv">85%+</div><div class="ml">Gross margin</div></div>
-    <div class="metric"><div class="mv">$25K</div><div class="ml">MRR at 10 clients</div><div class="ms">$300K ARR</div></div>
-    <div class="metric"><div class="mv">14 days</div><div class="ml">Go-live guarantee</div></div>
-    <div class="metric"><div class="mv">$3M</div><div class="ml">2-man ARR ceiling</div></div>
+  <!-- OVERVIEW -->
+  <div id="p-overview" class="pane on">
+    <div class="eyebrow">Executive summary</div>
+    <h2>The opportunity</h2>
+    <p>Scottsdale, AZ is the #1 destination for millionaire migration in the US. The luxury ecosystem — med-spas, wealth advisors, custom home builders, boutique fitness, high-end real estate — is packed with business owners sitting on premium brands with amateur digital presence.</p>
+    <p>Tommy owns revenue and the CS layer. The IT partner owns technical infrastructure. Claude handles 70–80% of content generation and maintenance. Together, the margin profile rivals software.</p>
+    <div class="g4" style="margin:18px 0">
+      <div class="metric"><div class="mv">85%+</div><div class="ml">Gross margin</div></div>
+      <div class="metric"><div class="mv">$25K</div><div class="ml">MRR at 10 clients</div><div class="ms">$300K ARR</div></div>
+      <div class="metric"><div class="mv">14 days</div><div class="ml">Go-live guarantee</div></div>
+      <div class="metric"><div class="mv">$3M</div><div class="ml">2-man ARR ceiling</div></div>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <h3>What WaaS means here</h3>
+        <p>Not a one-time build. A recurring monthly subscription: fully managed website, AI-generated SEO content, AI chat widget, performance reporting, monthly QBR, and priority support. Clients never touch their digital presence again — you own it.</p>
+      </div>
+      <div class="card">
+        <h3>Why this market, why now</h3>
+        <p>Scottsdale luxury businesses have high budgets, low price sensitivity, and deep distrust of offshore agencies. A local, white-glove service with Tommy's Fortune 100 CS pedigree is a moat no dev shop can replicate.</p>
+      </div>
+    </div>
   </div>
-  <div class="g2">
-    <div class="card"><h3>What WaaS means here</h3><p>Not a one-time build. A recurring monthly subscription: fully managed website, AI-generated SEO content, AI chat widget, performance reporting, monthly QBR, and priority support. Clients never touch their digital presence again — you own it.</p></div>
-    <div class="card"><h3>Why this market, why now</h3><p>Scottsdale luxury businesses have high budgets, low price sensitivity, and deep distrust of offshore agencies. A local, white-glove service with Tommy's Fortune 100 CS pedigree is a moat no dev shop can replicate.</p></div>
-  </div>
-</div>
 
-<div id="p-pricing" class="pane">
-  <div class="eyebrow">Revenue model</div>
-  <h2>Pricing tiers</h2>
-  <p>All recurring monthly. No one-time builds — every engagement starts with a setup fee then converts to monthly retainer.</p>
-  <div class="g3" style="margin:16px 0 18px">
-    <div class="tier">
-      <div class="tcat">Presence</div>
-      <div class="tprice">$1,497 <span>/mo</span></div>
-      <div class="ttag">For local luxury service businesses needing a credible digital home.</div>
-      <ul><li>Up to 8-page Framer/Webflow site</li><li>2 Claude SEO posts/mo</li><li>Google Business Profile mgmt</li><li>Monthly performance report</li><li>AI chat widget (basic)</li><li>Hosting, SSL, domain mgmt</li><li>4 content updates/mo</li></ul>
-      <div class="tfoot"><span>~6 hrs labor/mo</span><span class="pos">~82% margin</span></div>
+  <!-- PRICING -->
+  <div id="p-pricing" class="pane">
+    <div class="eyebrow">Revenue model</div>
+    <h2>Pricing tiers</h2>
+    <p>All recurring monthly. No one-time builds — every engagement starts with a setup fee then converts to monthly retainer.</p>
+    <div class="tier-grid">
+      <div class="tier">
+        <div class="tcat">Presence</div>
+        <div class="tprice">$1,497 <span>/mo</span></div>
+        <div class="ttag">For local luxury service businesses needing a credible digital home.</div>
+        <ul>
+          <li>Up to 8-page Framer/Webflow site</li><li>2 Claude SEO blog posts/mo</li>
+          <li>Google Business Profile mgmt</li><li>Monthly performance report</li>
+          <li>AI chat widget (basic)</li><li>Hosting, SSL, domain mgmt</li>
+          <li>4 content updates/mo</li>
+        </ul>
+        <div class="tfoot"><span>~6 hrs labor/mo</span><span class="pos">~82% margin</span></div>
+      </div>
+      <div class="tier best">
+        <div class="tier-badge">Most popular</div>
+        <div class="tcat">Authority</div>
+        <div class="tprice">$3,200 <span>/mo</span></div>
+        <div class="ttag">For established brands needing digital dominance in their niche.</div>
+        <ul>
+          <li>Up to 20-page premium site</li><li>4 SEO posts/mo + optimization</li>
+          <li>AI chat widget (lead capture + FAQ)</li><li>Monthly 45-min QBR with Tommy</li>
+          <li>Google Ads mgmt (up to $5K spend)</li><li>Quarterly brand + competitor audit</li>
+          <li>Unlimited content/copy updates</li><li>Priority 24hr support SLA</li>
+        </ul>
+        <div class="tfoot"><span>~10 hrs labor/mo</span><span class="pos">~85% margin</span></div>
+      </div>
+      <div class="tier">
+        <div class="tcat">Dominance</div>
+        <div class="tprice">$6,500 <span>/mo</span></div>
+        <div class="ttag">Full digital ownership for luxury brands competing on prestige.</div>
+        <ul>
+          <li>Custom-designed site (no templates)</li><li>8 SEO posts/mo + content calendar</li>
+          <li>Advanced AI chat: brand-voice trained</li><li>Bi-weekly strategy call with Tommy</li>
+          <li>LinkedIn + social (2 posts/wk)</li><li>Google Ads + Meta Ads</li>
+          <li>Monthly competitor intelligence</li><li>Dedicated Slack, 4hr SLA</li>
+        </ul>
+        <div class="tfoot"><span>~18 hrs labor/mo</span><span class="pos">~87% margin</span></div>
+      </div>
     </div>
-    <div class="tier best">
-      <div class="tbadge">Most popular</div>
-      <div class="tcat">Authority</div>
-      <div class="tprice">$3,200 <span>/mo</span></div>
-      <div class="ttag">For established brands needing digital dominance in their niche.</div>
-      <ul><li>Up to 20-page premium site</li><li>4 SEO posts/mo + optimization</li><li>AI chat widget (lead capture + FAQ)</li><li>Monthly 45-min QBR with Tommy</li><li>Google Ads mgmt (up to $5K spend)</li><li>Quarterly brand + competitor audit</li><li>Unlimited content/copy updates</li><li>Priority 24hr support SLA</li></ul>
-      <div class="tfoot"><span>~10 hrs labor/mo</span><span class="pos">~85% margin</span></div>
+    <div class="card" style="margin-bottom:12px">
+      <h3>Setup fees (one-time, non-negotiable)</h3>
+      <p style="margin-bottom:12px">Every client pays before monthly billing begins. Not a discount lever — it signals real value.</p>
+      <div class="g3">
+        <div class="metric" style="text-align:center"><div class="mv">$2,500</div><div class="ml">Presence</div></div>
+        <div class="metric" style="text-align:center"><div class="mv">$5,000</div><div class="ml">Authority</div></div>
+        <div class="metric" style="text-align:center"><div class="mv">$10,000</div><div class="ml">Dominance</div></div>
+      </div>
     </div>
-    <div class="tier">
-      <div class="tcat">Dominance</div>
-      <div class="tprice">$6,500 <span>/mo</span></div>
-      <div class="ttag">For luxury brands competing on prestige — full digital ownership.</div>
-      <ul><li>Custom-designed site (no templates)</li><li>8 SEO posts/mo + content calendar</li><li>Advanced AI chat: brand-voice trained</li><li>Bi-weekly strategy call with Tommy</li><li>LinkedIn + social (2 posts/wk)</li><li>Google Ads + Meta Ads</li><li>Monthly competitor intelligence</li><li>Dedicated Slack, 4hr SLA</li></ul>
-      <div class="tfoot"><span>~18 hrs labor/mo</span><span class="pos">~87% margin</span></div>
-    </div>
-  </div>
-  <div class="card" style="margin-bottom:10px"><h3>Setup fees (one-time, non-negotiable)</h3><p style="margin-bottom:10px">Every client pays before monthly billing begins. Not a discount lever — it signals real value.</p><div class="g3"><div class="metric" style="text-align:center"><div class="mv">$2,500</div><div class="ml">Presence</div></div><div class="metric" style="text-align:center"><div class="mv">$5,000</div><div class="ml">Authority</div></div><div class="metric" style="text-align:center"><div class="mv">$10,000</div><div class="ml">Dominance</div></div></div></div>
-  <div class="card"><h3>Add-ons (à la carte)</h3><div class="g2" style="margin-top:8px"><div style="font-size:12px;padding:5px 0;border-bottom:0.5px solid var(--color-border-tertiary)"><span style="font-weight:500;color:var(--color-text-primary)">AI-trained custom chatbot</span><br><span style="color:var(--color-text-secondary)">Trained on docs, pricing, FAQs</span><br><span class="pos">+$500/mo</span></div><div style="font-size:12px;padding:5px 0;border-bottom:0.5px solid var(--color-border-tertiary)"><span style="font-weight:500;color:var(--color-text-primary)">Email marketing automation</span><br><span style="color:var(--color-text-secondary)">2 campaigns/mo, Claude-written</span><br><span class="pos">+$600/mo</span></div><div style="font-size:12px;padding:5px 0"><span style="font-weight:500;color:var(--color-text-primary)">Video content scripts</span><br><span style="color:var(--color-text-secondary)">4 scripts/mo for Reels, Shorts</span><br><span class="pos">+$400/mo</span></div><div style="font-size:12px;padding:5px 0"><span style="font-weight:500;color:var(--color-text-primary)">Drone aerial photography</span><br><span style="color:var(--color-text-secondary)">FAA Part 107 certified, per shoot</span><br><span class="pos">$1,200/shoot</span></div></div></div>
-</div>
-
-<div id="p-team" class="pane">
-  <div class="eyebrow">The 2-person team</div>
-  <h2>Roles & responsibilities</h2>
-  <p>Tommy owns revenue and client relationships. IT partner owns technical infrastructure. Claude is the third team member — handling content, copy, and routine updates.</p>
-  <div class="g2" style="margin:14px 0">
     <div class="card">
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:11px"><div style="width:38px;height:38px;border-radius:50%;background:#1A1814;color:#C9A96E;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0">T</div><div><div style="font-weight:600;font-size:13px;color:var(--color-text-primary)">Tommy Ellison</div><div style="font-size:11px;color:var(--color-text-secondary)">Revenue, CS & Strategy</div></div></div>
-      <ul style="list-style:none">
-        <li style="font-size:12px;color:var(--color-text-secondary);padding:3px 0;display:flex;gap:6px"><span style="color:#C9A96E;font-weight:600">—</span>Sales: prospecting, demos, closing</li>
-        <li style="font-size:12px;color:var(--color-text-secondary);padding:3px 0;display:flex;gap:6px"><span style="color:#C9A96E;font-weight:600">—</span>Client QBRs, health scoring, renewals</li>
-        <li style="font-size:12px;color:var(--color-text-secondary);padding:3px 0;display:flex;gap:6px"><span style="color:#C9A96E;font-weight:600">—</span>Escalation handling + communications</li>
-        <li style="font-size:12px;color:var(--color-text-secondary);padding:3px 0;display:flex;gap:6px"><span style="color:#C9A96E;font-weight:600">—</span>Claude prompt mgmt + brand voice docs</li>
-        <li style="font-size:12px;color:var(--color-text-secondary);padding:3px 0;display:flex;gap:6px"><span style="color:#C9A96E;font-weight:600">—</span>LinkedIn content + personal brand</li>
-        <li style="font-size:12px;color:var(--color-text-secondary);padding:3px 0;display:flex;gap:6px"><span style="color:#C9A96E;font-weight:600">—</span>Quad Chart reporting (monthly)</li>
-        <li style="font-size:12px;color:var(--color-text-secondary);padding:3px 0;display:flex;gap:6px"><span style="color:#C9A96E;font-weight:600">—</span>Drone shoots (FAA Part 107)</li>
-      </ul>
-    </div>
-    <div class="card">
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:11px"><div style="width:38px;height:38px;border-radius:50%;background:var(--color-background-success);color:var(--color-text-success);font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0">IT</div><div><div style="font-weight:600;font-size:13px;color:var(--color-text-primary)">IT Partner</div><div style="font-size:11px;color:var(--color-text-secondary)">Technical Build & Infrastructure</div></div></div>
-      <ul style="list-style:none">
-        <li style="font-size:12px;color:var(--color-text-secondary);padding:3px 0;display:flex;gap:6px"><span style="color:var(--color-text-success);font-weight:600">—</span>Site builds: Webflow, Framer, Next.js</li>
-        <li style="font-size:12px;color:var(--color-text-secondary);padding:3px 0;display:flex;gap:6px"><span style="color:var(--color-text-success);font-weight:600">—</span>Claude API integration + chatbots</li>
-        <li style="font-size:12px;color:var(--color-text-secondary);padding:3px 0;display:flex;gap:6px"><span style="color:var(--color-text-success);font-weight:600">—</span>Hosting: Cloudflare, Vercel, DNS</li>
-        <li style="font-size:12px;color:var(--color-text-secondary);padding:3px 0;display:flex;gap:6px"><span style="color:var(--color-text-success);font-weight:600">—</span>Analytics: GA4, Search Console, heatmaps</li>
-        <li style="font-size:12px;color:var(--color-text-secondary);padding:3px 0;display:flex;gap:6px"><span style="color:var(--color-text-success);font-weight:600">—</span>Technical SEO: schema, CWV, sitemaps</li>
-        <li style="font-size:12px;color:var(--color-text-secondary);padding:3px 0;display:flex;gap:6px"><span style="color:var(--color-text-success);font-weight:600">—</span>Automation: Zapier / Make.com</li>
-        <li style="font-size:12px;color:var(--color-text-secondary);padding:3px 0;display:flex;gap:6px"><span style="color:var(--color-text-success);font-weight:600">—</span>Security, backups, uptime monitoring</li>
-      </ul>
+      <h3>Add-ons (à la carte)</h3>
+      <div class="g2" style="margin-top:10px">
+        <div class="addon"><div class="an">AI-trained custom chatbot</div><div class="ac">Trained on client docs, pricing, FAQs</div><div class="ap">+$500/mo</div></div>
+        <div class="addon"><div class="an">Email marketing automation</div><div class="ac">2 campaigns/mo, Claude-written</div><div class="ap">+$600/mo</div></div>
+        <div class="addon"><div class="an">Video content scripts</div><div class="ac">4 scripts/mo for Reels, Shorts</div><div class="ap">+$400/mo</div></div>
+        <div class="addon"><div class="an">Drone aerial photography</div><div class="ac">FAA Part 107 certified, per shoot</div><div class="ap">$1,200/shoot</div></div>
+      </div>
     </div>
   </div>
-  <div class="card-dim"><h3>Claude as the 3rd team member</h3><p style="margin:0">Claude handles all SEO blog post drafts, chatbot training docs, monthly report narratives, ad copy, social captions, and email sequences. Estimated labor replaced: 15–20 hrs/client/month. At a 20-client roster that's $45,000–$60,000/mo in equivalent labor cost eliminated.</p></div>
-</div>
 
-<div id="p-workflow" class="pane">
-  <div class="eyebrow">Delivery system</div>
-  <h2>Client delivery workflow</h2>
-  <p>Every client goes through the same playbook. Consistency is what allows scale without chaos — the same methodology Tommy used at GitHub and Clearspeed.</p>
-  <div class="section-divider">Phase 1 — Onboarding (days 1–14)</div>
-  <div class="step"><div class="snum">1</div><div style="flex:1"><div class="stit">Discovery call + brand audit</div><div class="sdsc">60-min deep dive: goals, target customer, competitors, brand assets. Tommy leads. IT takes technical notes.</div><span class="ow ot">Tommy</span><span class="ow oi">IT</span></div><div class="stime">Day 1 · 60 min</div></div>
-  <div class="step"><div class="snum">2</div><div style="flex:1"><div class="stit">Brand voice doc (Claude)</div><div class="sdsc">Tommy feeds discovery notes to Claude → generates brand voice doc: tone, vocabulary, banned phrases, ICP, differentiators. Master prompt for all future content.</div><span class="ow ot">Tommy</span></div><div class="stime">Day 2 · 2 hrs</div></div>
-  <div class="step"><div class="snum">3</div><div style="flex:1"><div class="stit">Site architecture + wireframe</div><div class="sdsc">IT builds sitemap and wireframe per tier. Tommy reviews for strategic fit. One round of client feedback.</div><span class="ow oi">IT</span><span class="ow ot">Tommy</span></div><div class="stime">Days 3–5 · 4–8 hrs</div></div>
-  <div class="step"><div class="snum">4</div><div style="flex:1"><div class="stit">Content generation (Claude)</div><div class="sdsc">Claude generates all page copy using brand voice doc: headlines, body, CTAs, meta. Tommy edits + approves. IT implements.</div><span class="ow ot">Tommy</span><span class="ow oi">IT</span></div><div class="stime">Days 4–6 · 3 hrs</div></div>
-  <div class="step"><div class="snum">5</div><div style="flex:1"><div class="stit">Build + technical setup</div><div class="sdsc">IT builds in Webflow/Framer, configures Claude API chatbot, sets up GA4, GSC, Cloudflare, uptime monitoring.</div><span class="ow oi">IT</span></div><div class="stime">Days 5–12 · 8–20 hrs</div></div>
-  <div class="step"><div class="snum">6</div><div style="flex:1"><div class="stit">Client review + go-live</div><div class="sdsc">Screen share walkthrough. One scoped revision round. Deploy. Tommy sends go-live email with 30-day checklist and next QBR date.</div><span class="ow ot">Tommy</span><span class="ow oi">IT</span></div><div class="stime">Days 13–14 · 2 hrs</div></div>
-  <div class="section-divider">Phase 2 — Monthly recurring cadence</div>
-  <div class="step"><div class="snum">A</div><div style="flex:1"><div class="stit">Content batch (Claude + Tommy)</div><div class="sdsc">1st of month: Tommy generates all blog posts, social captions, email content using Claude + brand voice doc. Review, schedule. ~30 min per client.</div><span class="ow ot">Tommy</span></div><div class="stime">Day 1 · 30 min/client</div></div>
-  <div class="step"><div class="snum">B</div><div style="flex:1"><div class="stit">Site updates + maintenance</div><div class="sdsc">IT handles technical updates, speed optimizations, and design change requests within monthly scope. Tracked per-client in Notion.</div><span class="ow oi">IT</span></div><div class="stime">Ongoing</div></div>
-  <div class="step"><div class="snum">C</div><div style="flex:1"><div class="stit">Monthly QBR (Authority + Dominance)</div><div class="sdsc">Tommy's signature Quad Chart QBR: health score, wins, risks, next actions. Loom video for Presence. Live call for Authority+. QBR clients churn at under 5%.</div><span class="ow ot">Tommy</span></div><div class="stime">Day 28 · 45 min/client</div></div>
-  <div class="step"><div class="snum">D</div><div style="flex:1"><div class="stit">Health score + renewal alert</div><div class="sdsc">Tommy scores each client monthly. Below 70/100 → save plan immediately. Renewals handled 60 days before contract anniversary — never at expiration.</div><span class="ow ot">Tommy</span></div><div class="stime">Day 30 · 15 min/client</div></div>
-</div>
-
-<div id="p-tech" class="pane">
-  <div class="eyebrow">Infrastructure</div>
-  <h2>Tech stack</h2>
-  <p>Lean, proven, designed to maximize margin. Total monthly infrastructure cost at 10 clients: ~$700–800/mo.</p>
-  <div class="scat">Site building</div>
-  <div class="srow"><div class="si"><div class="sn">Webflow</div><div class="sc">$23/site/mo · Presence tier</div></div><div class="si"><div class="sn">Framer</div><div class="sc">$19/site/mo · Authority/Dominance</div></div><div class="si"><div class="sn">Next.js + Vercel</div><div class="sc">$0–20/mo · custom builds</div></div></div>
-  <div class="scat">AI content engine</div>
-  <div class="srow"><div class="si"><div class="sn">Claude API (Sonnet)</div><div class="sc">~$3–8/client/mo</div></div><div class="si"><div class="sn">Claude chatbot widget</div><div class="sc">~$5–15/client/mo</div></div><div class="si"><div class="sn">Internal content tool</div><div class="sc">IT builds once · 1-click content</div></div></div>
-  <div class="scat">Infrastructure & delivery</div>
-  <div class="srow"><div class="si"><div class="sn">Cloudflare</div><div class="sc">$10–20/mo · CDN, SSL</div></div><div class="si"><div class="sn">Vercel / Netlify</div><div class="sc">$0–19/mo</div></div><div class="si"><div class="sn">Namecheap</div><div class="sc">$10–15/yr/domain</div></div></div>
-  <div class="scat">Analytics & SEO</div>
-  <div class="srow"><div class="si"><div class="sn">GA4 + Search Console</div><div class="sc">Free</div></div><div class="si"><div class="sn">Ahrefs</div><div class="sc">$99/mo flat · all clients</div></div><div class="si"><div class="sn">Microsoft Clarity</div><div class="sc">Free · heatmaps</div></div></div>
-  <div class="scat">Operations</div>
-  <div class="srow"><div class="si"><div class="sn">Notion</div><div class="sc">$16/mo · client workspaces</div></div><div class="si"><div class="sn">Stripe</div><div class="sc">2.9% + 30¢ · recurring billing</div></div><div class="si"><div class="sn">Loom</div><div class="sc">$12.50/mo · async QBRs</div></div><div class="si"><div class="sn">Calendly</div><div class="sc">$8/mo · QBR scheduling</div></div><div class="si"><div class="sn">Zapier / Make</div><div class="sc">$19–29/mo · automation</div></div></div>
-  <div class="card-dim" style="margin-top:13px"><h3>How the Claude API integration works</h3><p style="margin:0">IT builds a simple internal dashboard — Tommy selects a client, chooses content type, clicks generate. Claude is called with the client's stored brand voice doc as context. Tommy reviews, lightly edits, publishes. Chatbot widgets use Claude's system prompt trained on client-specific knowledge bases: FAQs, service menus, pricing, team bios. IT builds once. Tommy uses it daily.</p></div>
-</div>
-
-<div id="p-financials" class="pane">
-  <div class="eyebrow">The numbers</div>
-  <h2>Financial model</h2>
-  <div class="g4" style="margin:13px 0">
-    <div class="metric"><div class="mv">$5–8K</div><div class="ml">Startup cost</div></div>
-    <div class="metric"><div class="mv">$25K</div><div class="ml">MRR · 10 clients</div><div class="ms">Blended $2,500/mo avg</div></div>
-    <div class="metric"><div class="mv">~$700</div><div class="ml">COGS · 10 clients</div><div class="ms">97% gross on tech costs</div></div>
-    <div class="metric"><div class="mv">$300K</div><div class="ml">ARR · year 1 target</div></div>
+  <!-- TEAM -->
+  <div id="p-team" class="pane">
+    <div class="eyebrow">The 2-person team</div>
+    <h2>Roles &amp; responsibilities</h2>
+    <p>Tommy owns revenue and client relationships. IT partner owns technical infrastructure. Claude is the third team member — handling content, copy, and routine updates.</p>
+    <div class="g2" style="margin:16px 0">
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+          <div style="width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--gold);font-family:'Playfair Display',serif;font-size:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0">T</div>
+          <div><div style="font-weight:600;font-size:14px;color:var(--ink)">Tommy Ellison</div><div style="font-size:11px;color:var(--ink-soft)">Revenue, CS &amp; Strategy</div></div>
+        </div>
+        <ul style="list-style:none">
+          <li style="font-size:12px;color:var(--ink-mid);padding:4px 0;display:flex;gap:7px"><span style="color:var(--gold);font-weight:700">—</span>Sales: prospecting, demos, closing</li>
+          <li style="font-size:12px;color:var(--ink-mid);padding:4px 0;display:flex;gap:7px"><span style="color:var(--gold);font-weight:700">—</span>Client QBRs, health scoring, renewals</li>
+          <li style="font-size:12px;color:var(--ink-mid);padding:4px 0;display:flex;gap:7px"><span style="color:var(--gold);font-weight:700">—</span>Escalation handling + communications</li>
+          <li style="font-size:12px;color:var(--ink-mid);padding:4px 0;display:flex;gap:7px"><span style="color:var(--gold);font-weight:700">—</span>Claude prompt mgmt + brand voice docs</li>
+          <li style="font-size:12px;color:var(--ink-mid);padding:4px 0;display:flex;gap:7px"><span style="color:var(--gold);font-weight:700">—</span>LinkedIn content + personal brand</li>
+          <li style="font-size:12px;color:var(--ink-mid);padding:4px 0;display:flex;gap:7px"><span style="color:var(--gold);font-weight:700">—</span>Quad Chart reporting (monthly)</li>
+          <li style="font-size:12px;color:var(--ink-mid);padding:4px 0;display:flex;gap:7px"><span style="color:var(--gold);font-weight:700">—</span>Drone shoots (FAA Part 107 certified)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+          <div style="width:42px;height:42px;border-radius:50%;background:var(--green-bg);color:var(--green);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">IT</div>
+          <div><div style="font-weight:600;font-size:14px;color:var(--ink)">IT Partner</div><div style="font-size:11px;color:var(--ink-soft)">Technical Build &amp; Infrastructure</div></div>
+        </div>
+        <ul style="list-style:none">
+          <li style="font-size:12px;color:var(--ink-mid);padding:4px 0;display:flex;gap:7px"><span style="color:var(--green);font-weight:700">—</span>Site builds: Webflow, Framer, Next.js</li>
+          <li style="font-size:12px;color:var(--ink-mid);padding:4px 0;display:flex;gap:7px"><span style="color:var(--green);font-weight:700">—</span>Claude API integration + chatbots</li>
+          <li style="font-size:12px;color:var(--ink-mid);padding:4px 0;display:flex;gap:7px"><span style="color:var(--green);font-weight:700">—</span>Hosting: Cloudflare, Vercel, DNS</li>
+          <li style="font-size:12px;color:var(--ink-mid);padding:4px 0;display:flex;gap:7px"><span style="color:var(--green);font-weight:700">—</span>Analytics: GA4, Search Console, heatmaps</li>
+          <li style="font-size:12px;color:var(--ink-mid);padding:4px 0;display:flex;gap:7px"><span style="color:var(--green);font-weight:700">—</span>Technical SEO: schema, CWV, sitemaps</li>
+          <li style="font-size:12px;color:var(--ink-mid);padding:4px 0;display:flex;gap:7px"><span style="color:var(--green);font-weight:700">—</span>Automation: Zapier / Make.com</li>
+          <li style="font-size:12px;color:var(--ink-mid);padding:4px 0;display:flex;gap:7px"><span style="color:var(--green);font-weight:700">—</span>Security, backups, uptime monitoring</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card-dim">
+      <h3>Claude as the 3rd team member</h3>
+      <p style="margin:0">Claude handles all SEO blog post drafts, chatbot training docs, monthly report narratives, ad copy, social captions, and email sequences. Estimated labor replaced: 15–20 hrs/client/month. At a 20-client roster that's $45,000–$60,000/mo in equivalent labor cost eliminated.</p>
+    </div>
   </div>
-  <div class="leg"><span style="display:flex;align-items:center;gap:5px"><span class="ld" style="background:#C9A96E"></span>MRR ($)</span><span style="display:flex;align-items:center;gap:5px"><span class="ld" style="background:#b4b2a9"></span>Setup fees ($)</span></div>
-  <div class="cw"><canvas id="rc" role="img" aria-label="Bar chart showing MRR growing from $0 to $75K over 18 months">MRR ramp over 18 months.</canvas></div>
-  <div class="card" style="margin-top:14px"><h3 style="margin-bottom:9px">Scenario planning</h3>
-    <div style="overflow-x:auto"><table class="ft">
-      <thead><tr><th>Milestone</th><th>Clients</th><th>MRR</th><th>Team</th><th>Tommy take-home</th></tr></thead>
-      <tbody>
-        <tr><td>Month 3</td><td>3</td><td>$7,500</td><td>2-person</td><td class="neg">Reinvest — side gig still needed</td></tr>
-        <tr><td>Month 6</td><td>6–7</td><td>$17,500</td><td>2-person</td><td class="pos">~$7K/mo each</td></tr>
-        <tr><td>Month 12</td><td>12–15</td><td>$32,500</td><td>2-person + VA</td><td class="pos">~$14K/mo each</td></tr>
-        <tr><td>Month 18</td><td>20–25</td><td>$60,000</td><td>3-person</td><td class="pos">~$22K/mo each</td></tr>
-        <tr class="tot"><td>Year 3</td><td>80–100</td><td>$220K</td><td>8–10 people</td><td class="pos">Acquisition territory</td></tr>
-      </tbody>
-    </table></div>
+
+  <!-- WORKFLOW -->
+  <div id="p-workflow" class="pane">
+    <div class="eyebrow">Delivery system</div>
+    <h2>Client delivery workflow</h2>
+    <p>Every client goes through the same playbook. Consistency is what allows scale without chaos — the same methodology Tommy used at GitHub and Clearspeed.</p>
+    <div class="divider">Phase 1 — Onboarding (days 1–14)</div>
+    <div class="step"><div class="snum">1</div><div style="flex:1"><div class="stit">Discovery call + brand audit</div><div class="sdsc">60-min deep dive: goals, target customer, competitors, brand assets. Tommy leads. IT takes technical notes on hosting, domain, and CMS needs.</div><span class="ow ot">Tommy</span><span class="ow oi">IT</span></div><div class="stime">Day 1 · 60 min</div></div>
+    <div class="step"><div class="snum">2</div><div style="flex:1"><div class="stit">Brand voice document (Claude)</div><div class="sdsc">Tommy feeds discovery notes to Claude → generates brand voice doc: tone, vocabulary, banned phrases, ICP, differentiators. This becomes the master prompt for all future content generation.</div><span class="ow ot">Tommy</span></div><div class="stime">Day 2 · 2 hrs</div></div>
+    <div class="step"><div class="snum">3</div><div style="flex:1"><div class="stit">Site architecture + wireframe</div><div class="sdsc">IT builds sitemap and wireframe per tier. Tommy reviews for strategic fit with client goals. One round of client feedback.</div><span class="ow oi">IT</span><span class="ow ot">Tommy</span></div><div class="stime">Days 3–5 · 4–8 hrs</div></div>
+    <div class="step"><div class="snum">4</div><div style="flex:1"><div class="stit">Content generation (Claude)</div><div class="sdsc">Claude generates all page copy using the brand voice doc: headlines, body, CTAs, meta descriptions. Tommy edits and approves. IT implements in CMS.</div><span class="ow ot">Tommy</span><span class="ow oi">IT</span></div><div class="stime">Days 4–6 · 3 hrs</div></div>
+    <div class="step"><div class="snum">5</div><div style="flex:1"><div class="stit">Build + technical setup</div><div class="sdsc">IT builds in Webflow/Framer, configures Claude API chatbot, sets up GA4, Search Console, Cloudflare, and uptime monitoring.</div><span class="ow oi">IT</span></div><div class="stime">Days 5–12 · 8–20 hrs</div></div>
+    <div class="step"><div class="snum">6</div><div style="flex:1"><div class="stit">Client review + go-live</div><div class="sdsc">Screen share walkthrough. One scoped revision round. IT deploys. Tommy sends go-live email with 30-day checklist and next QBR date.</div><span class="ow ot">Tommy</span><span class="ow oi">IT</span></div><div class="stime">Days 13–14 · 2 hrs</div></div>
+    <div class="divider">Phase 2 — Monthly recurring cadence</div>
+    <div class="step"><div class="snum">A</div><div style="flex:1"><div class="stit">Content batch (Claude + Tommy)</div><div class="sdsc">1st of each month: Tommy generates all blog posts, social captions, and email content using Claude + brand voice doc. Review, schedule. ~30 min per client.</div><span class="ow ot">Tommy</span></div><div class="stime">Day 1 · 30 min/client</div></div>
+    <div class="step"><div class="snum">B</div><div style="flex:1"><div class="stit">Site updates + maintenance</div><div class="sdsc">IT handles technical updates, speed optimizations, and design change requests within monthly scope. Tracked per-client in Notion.</div><span class="ow oi">IT</span></div><div class="stime">Ongoing</div></div>
+    <div class="step"><div class="snum">C</div><div style="flex:1"><div class="stit">Monthly QBR (Authority + Dominance)</div><div class="sdsc">Tommy's signature Quad Chart QBR: health score, wins, risks, next actions. Loom video for Presence tier. Live call for Authority+. QBR clients churn at under 5%.</div><span class="ow ot">Tommy</span></div><div class="stime">Day 28 · 45 min/client</div></div>
+    <div class="step"><div class="snum">D</div><div style="flex:1"><div class="stit">Health score + renewal alert</div><div class="sdsc">Tommy scores each client monthly. Below 70/100 → save plan immediately. Renewals handled 60 days before contract anniversary — never at expiration.</div><span class="ow ot">Tommy</span></div><div class="stime">Day 30 · 15 min/client</div></div>
   </div>
-</div>
 
-<div id="p-hormozi" class="pane">
-  <div class="eyebrow">Offer architecture</div>
-  <h2>The Hormozi offer structure</h2>
-  <p>The $100M Offers framework applied to your WaaS business. Goal: make saying no feel stupid.</p>
-  <div class="card-dark" style="margin:13px 0">
-    <h3 style="color:#C9A96E;margin-bottom:8px;font-size:14px">The Grand Slam WaaS Offer</h3>
-    <p style="color:rgba(255,255,255,0.65);font-size:12px;margin-bottom:12px">"We build and manage your entire digital presence for a flat monthly fee. If your site doesn't rank page 1 for your top 3 keywords within 6 months, we work free until it does. If we don't deliver 3 qualified inbound leads in 90 days, we refund your first month. Cancel anytime after month 3."</p>
-    <div class="o-item"><div class="onum">①</div><div><div class="otit">Dream outcome</div><div class="odsc">Your phone rings with qualified luxury clients who found you on Google — without you lifting a finger.</div></div></div>
-    <div class="o-item"><div class="onum">②</div><div><div class="otit">Perceived likelihood</div><div class="odsc">Tommy's GitHub track record (70–80% AI adoption in 90 days, $25M portfolio) is the credibility anchor. Show 2–3 case studies immediately.</div></div></div>
-    <div class="o-item"><div class="onum">③</div><div><div class="otit">Time delay reduction</div><div class="odsc">Site live in 14 days, guaranteed. First SEO content published day 1. Chatbot live at launch.</div></div></div>
-    <div class="o-item" style="margin-bottom:0"><div class="onum">④</div><div><div class="otit">Effort elimination</div><div class="odsc">Client sends one 60-minute recording. We handle everything — forever. No ghosted web developers, no midnight blog posts.</div></div></div>
+  <!-- TECH STACK -->
+  <div id="p-tech" class="pane">
+    <div class="eyebrow">Infrastructure</div>
+    <h2>Tech stack</h2>
+    <p>Lean, proven, designed to maximize margin. Total monthly infrastructure cost at 10 clients: ~$700–800/mo.</p>
+    <div class="scat">Site building</div>
+    <div class="srow"><div class="si"><div class="sn">Webflow</div><div class="sc">$23/site/mo · Presence tier</div></div><div class="si"><div class="sn">Framer</div><div class="sc">$19/site/mo · Authority/Dominance</div></div><div class="si"><div class="sn">Next.js + Vercel</div><div class="sc">$0–20/mo · custom builds</div></div></div>
+    <div class="scat">AI content engine</div>
+    <div class="srow"><div class="si"><div class="sn">Claude API (Sonnet)</div><div class="sc">~$3–8/client/mo for content</div></div><div class="si"><div class="sn">Claude chatbot widget</div><div class="sc">~$5–15/client/mo</div></div><div class="si"><div class="sn">Internal content tool</div><div class="sc">IT builds once · 1-click generation</div></div></div>
+    <div class="scat">Infrastructure &amp; delivery</div>
+    <div class="srow"><div class="si"><div class="sn">Cloudflare</div><div class="sc">$10–20/mo · CDN, SSL, security</div></div><div class="si"><div class="sn">Vercel / Netlify</div><div class="sc">$0–19/mo</div></div><div class="si"><div class="sn">Namecheap</div><div class="sc">$10–15/yr per domain</div></div></div>
+    <div class="scat">Analytics &amp; SEO</div>
+    <div class="srow"><div class="si"><div class="sn">GA4 + Search Console</div><div class="sc">Free</div></div><div class="si"><div class="sn">Ahrefs</div><div class="sc">$99/mo flat · all clients</div></div><div class="si"><div class="sn">Microsoft Clarity</div><div class="sc">Free · heatmaps</div></div></div>
+    <div class="scat">Operations</div>
+    <div class="srow"><div class="si"><div class="sn">Notion</div><div class="sc">$16/mo · client workspaces</div></div><div class="si"><div class="sn">Stripe</div><div class="sc">2.9% + 30¢ · recurring billing</div></div><div class="si"><div class="sn">Loom</div><div class="sc">$12.50/mo · async QBR videos</div></div><div class="si"><div class="sn">Calendly</div><div class="sc">$8/mo · scheduling</div></div><div class="si"><div class="sn">Zapier / Make</div><div class="sc">$19–29/mo · automation</div></div></div>
+    <div class="card-dim" style="margin-top:16px">
+      <h3>How the Claude API integration works</h3>
+      <p style="margin:0">IT builds a simple internal dashboard — Tommy selects a client, chooses content type (blog post, social, email, ad copy), clicks generate. Claude is called with the client's stored brand voice doc injected as context. Tommy reviews, lightly edits, publishes. Chatbot widgets use Claude's system prompt trained on client-specific knowledge bases: FAQs, service menus, pricing, team bios. IT builds it once. Tommy uses it daily.</p>
+    </div>
   </div>
-  <div class="g2" style="margin-bottom:12px">
-    <div class="card"><h3>Risk reversal stack</h3><ul style="list-style:none;margin-top:6px"><li style="font-size:12px;color:var(--color-text-secondary);padding:3px 0;display:flex;gap:6px"><span style="color:#C9A96E;font-weight:600">—</span>Page 1 SEO in 6 months or work free</li><li style="font-size:12px;color:var(--color-text-secondary);padding:3px 0;display:flex;gap:6px"><span style="color:#C9A96E;font-weight:600">—</span>3 qualified leads in 90 days or refund mo 1</li><li style="font-size:12px;color:var(--color-text-secondary);padding:3px 0;display:flex;gap:6px"><span style="color:#C9A96E;font-weight:600">—</span>Site live in 14 days or setup fee waived</li><li style="font-size:12px;color:var(--color-text-secondary);padding:3px 0;display:flex;gap:6px"><span style="color:#C9A96E;font-weight:600">—</span>Cancel anytime after month 3</li><li style="font-size:12px;color:var(--color-text-secondary);padding:3px 0;display:flex;gap:6px"><span style="color:#C9A96E;font-weight:600">—</span>Month-to-month pricing</li></ul></div>
-    <div class="card"><h3>Price anchoring strategy</h3><ul style="list-style:none;margin-top:6px"><li style="font-size:12px;color:var(--color-text-secondary);padding:3px 0;display:flex;gap:6px"><span style="color:#C9A96E;font-weight:600">—</span>Always show all 3 tiers. Middle closes most.</li><li style="font-size:12px;color:var(--color-text-secondary);padding:3px 0;display:flex;gap:6px"><span style="color:#C9A96E;font-weight:600">—</span>Compare to marketing director salary: $8–12K/mo vs your $3,200</li><li style="font-size:12px;color:var(--color-text-secondary);padding:3px 0;display:flex;gap:6px"><span style="color:#C9A96E;font-weight:600">—</span>First 5 clients: "founding member" rate, framed as favor not discount</li><li style="font-size:12px;color:var(--color-text-secondary);padding:3px 0;display:flex;gap:6px"><span style="color:#C9A96E;font-weight:600">—</span>Never negotiate on price. Scope only.</li><li style="font-size:12px;color:var(--color-text-secondary);padding:3px 0;display:flex;gap:6px"><span style="color:#C9A96E;font-weight:600">—</span>At $3M ARR: raise prices 30% across the board</li></ul></div>
+
+  <!-- FINANCIALS -->
+  <div id="p-financials" class="pane">
+    <div class="eyebrow">The numbers</div>
+    <h2>Financial model</h2>
+    <div class="g4" style="margin:16px 0">
+      <div class="metric"><div class="mv">$5–8K</div><div class="ml">Startup cost</div></div>
+      <div class="metric"><div class="mv">$25K</div><div class="ml">MRR · 10 clients</div><div class="ms">Blended $2,500/mo avg</div></div>
+      <div class="metric"><div class="mv">~$700</div><div class="ml">COGS · 10 clients</div><div class="ms">97% gross on tech costs</div></div>
+      <div class="metric"><div class="mv">$300K</div><div class="ml">ARR · year 1 target</div></div>
+    </div>
+    <div class="legend">
+      <span><span class="ld" style="background:#C9A96E"></span>MRR ($)</span>
+      <span><span class="ld" style="background:#b4b2a9"></span>Setup fees ($)</span>
+    </div>
+    <div class="cw"><canvas id="rc" role="img" aria-label="Bar chart showing MRR growing from $0 to $75K over 18 months">MRR ramp over 18 months.</canvas></div>
+    <div class="card" style="margin-top:18px">
+      <h3 style="margin-bottom:12px">Scenario planning</h3>
+      <div style="overflow-x:auto">
+        <table class="ft">
+          <thead><tr><th>Milestone</th><th>Clients</th><th>MRR</th><th>Team</th><th>Tommy take-home</th></tr></thead>
+          <tbody>
+            <tr><td>Month 3</td><td>3</td><td>$7,500</td><td>2-person</td><td class="neg">Reinvest — side gig still needed</td></tr>
+            <tr><td>Month 6</td><td>6–7</td><td>$17,500</td><td>2-person</td><td class="pos">~$7K/mo each after COGS</td></tr>
+            <tr><td>Month 12</td><td>12–15</td><td>$32,500</td><td>2-person + VA</td><td class="pos">~$14K/mo each</td></tr>
+            <tr><td>Month 18</td><td>20–25</td><td>$60,000</td><td>3-person</td><td class="pos">~$22K/mo each</td></tr>
+            <tr class="tot"><td>Year 3</td><td>80–100</td><td>$220K</td><td>8–10 people</td><td class="pos">Acquisition territory</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </div>
-  <div class="card-dim"><h3>Sales closer script</h3><div class="scr"><strong>"Here's the problem I see over and over in Scottsdale: you've built a $2 million business and your website looks like it was made in 2019.</strong> You know it. Your clients notice. But you're too busy running your business to fix it — and every agency wants $25,000 upfront and disappears after launch.<br><br>We do something different. Monthly fee, same as software. My background is enterprise CS at GitHub managing $25M portfolios for Fortune 100 companies. I bring that same discipline to businesses like yours.<br><br><strong>If your site doesn't rank page 1 for your top 3 keywords within 6 months, we work free until it does. That's how confident we are."</strong></div></div>
-</div>
 
-<div id="p-targets" class="pane">
-  <div class="eyebrow">Ideal client profile</div>
-  <h2>Who to sell to in Scottsdale</h2>
-  <p>Target businesses with $1M–$20M revenue, clear premium positioning, and an owner who knows they're leaving money on the table. Avoid startups and price shoppers — they churn.</p>
-  <div class="g2" style="margin:13px 0">
-    <div class="tgt"><div class="ti">Med-spa / aesthetics</div><div class="tb">Luxury med-spas, botox clinics, skin care</div><div class="tp">No online booking, zero SEO, losing clients to competitors who rank higher on Google.</div><div class="tpr">Authority ($3,200/mo) · highest Scottsdale density</div></div>
-    <div class="tgt"><div class="ti">Wealth management</div><div class="tb">Independent RIAs, private wealth advisors</div><div class="tp">Need credible digital presence but compliance-averse. Refer on trust — need to look the part online.</div><div class="tpr">Authority–Dominance ($3,200–6,500/mo) · high LTV</div></div>
-    <div class="tgt"><div class="ti">Luxury real estate</div><div class="tb">Independent luxury agents, boutique brokerages</div><div class="tp">Zillow owns their identity. Need their own brand to capture off-market buyers and sellers.</div><div class="tpr">Authority ($3,200/mo) + drone photography upsell</div></div>
-    <div class="tgt"><div class="ti">Custom home builders</div><div class="tb">High-end contractors, architects, interior designers</div><div class="tp">Word-of-mouth business losing deals because their site doesn't match their $5M homes.</div><div class="tpr">Dominance ($6,500/mo) + drone shoots ($1,200/each)</div></div>
-    <div class="tgt"><div class="ti">Boutique fitness</div><div class="tb">Private training, Pilates, elite martial arts studios</div><div class="tp">Generic Mindbody sites with no brand differentiation. Losing affluent clients to better-looking competitors.</div><div class="tpr">Presence–Authority ($1,497–3,200/mo)</div></div>
-    <div class="tgt"><div class="ti">Private medical</div><div class="tb">Concierge medicine, longevity clinics, plastic surgeons</div><div class="tp">$10K+ patient LTV but terrible digital presence. One new patient from SEO = 6+ months of fees.</div><div class="tpr">Dominance ($6,500/mo) · highest ROI category</div></div>
+  <!-- HORMOZI -->
+  <div id="p-hormozi" class="pane">
+    <div class="eyebrow">Offer architecture</div>
+    <h2>The Hormozi offer structure</h2>
+    <p>The $100M Offers framework applied to your WaaS business. Goal: make saying no feel stupid.</p>
+    <div class="card-dark" style="margin:16px 0">
+      <h3 style="color:var(--gold);font-family:'Playfair Display',serif;font-size:16px;margin-bottom:10px">The Grand Slam WaaS Offer</h3>
+      <p style="color:rgba(255,255,255,.65);font-size:13px;margin-bottom:16px">"We build and manage your entire digital presence for a flat monthly fee. If your site doesn't rank page 1 for your top 3 keywords within 6 months, we work free until it does. If we don't deliver 3 qualified inbound leads in 90 days, we refund your first month. Cancel anytime after month 3."</p>
+      <div class="o-item"><div class="onum">①</div><div><div class="otit">Dream outcome</div><div class="odsc">Your phone rings with qualified luxury clients who found you on Google — without you lifting a finger.</div></div></div>
+      <div class="o-item"><div class="onum">②</div><div><div class="otit">Perceived likelihood</div><div class="odsc">Tommy's GitHub track record (70–80% AI adoption in 90 days, $25M portfolio) is the credibility anchor. Show 2–3 case studies immediately.</div></div></div>
+      <div class="o-item"><div class="onum">③</div><div><div class="otit">Time delay reduction</div><div class="odsc">Site live in 14 days, guaranteed. First SEO content published day 1. Chatbot live at launch.</div></div></div>
+      <div class="o-item"><div class="onum">④</div><div><div class="otit">Effort elimination</div><div class="odsc">Client sends one 60-minute recording. We handle everything — forever. No ghosted web developers, no midnight blog posts.</div></div></div>
+    </div>
+    <div class="g2" style="margin-bottom:14px">
+      <div class="card">
+        <h3>Risk reversal stack</h3>
+        <ul style="list-style:none;margin-top:8px">
+          <li style="font-size:12px;color:var(--ink-mid);padding:4px 0;display:flex;gap:7px"><span style="color:var(--gold);font-weight:700">—</span>Page 1 SEO in 6 months or work free</li>
+          <li style="font-size:12px;color:var(--ink-mid);padding:4px 0;display:flex;gap:7px"><span style="color:var(--gold);font-weight:700">—</span>3 qualified leads in 90 days or refund month 1</li>
+          <li style="font-size:12px;color:var(--ink-mid);padding:4px 0;display:flex;gap:7px"><span style="color:var(--gold);font-weight:700">—</span>Site live in 14 days or setup fee waived</li>
+          <li style="font-size:12px;color:var(--ink-mid);padding:4px 0;display:flex;gap:7px"><span style="color:var(--gold);font-weight:700">—</span>Cancel anytime after month 3</li>
+          <li style="font-size:12px;color:var(--ink-mid);padding:4px 0;display:flex;gap:7px"><span style="color:var(--gold);font-weight:700">—</span>Month-to-month pricing</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Price anchoring strategy</h3>
+        <ul style="list-style:none;margin-top:8px">
+          <li style="font-size:12px;color:var(--ink-mid);padding:4px 0;display:flex;gap:7px"><span style="color:var(--gold);font-weight:700">—</span>Always show all 3 tiers — middle closes most</li>
+          <li style="font-size:12px;color:var(--ink-mid);padding:4px 0;display:flex;gap:7px"><span style="color:var(--gold);font-weight:700">—</span>Compare to marketing director salary: $8–12K/mo vs your $3,200</li>
+          <li style="font-size:12px;color:var(--ink-mid);padding:4px 0;display:flex;gap:7px"><span style="color:var(--gold);font-weight:700">—</span>First 5 clients: "founding member" rate, framed as a favor</li>
+          <li style="font-size:12px;color:var(--ink-mid);padding:4px 0;display:flex;gap:7px"><span style="color:var(--gold);font-weight:700">—</span>Never negotiate on price — scope only</li>
+          <li style="font-size:12px;color:var(--ink-mid);padding:4px 0;display:flex;gap:7px"><span style="color:var(--gold);font-weight:700">—</span>At $3M ARR: raise prices 30% across the board</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card-dim">
+      <h3>Sales closer script</h3>
+      <div class="scr"><strong>"Here's the problem I see over and over in Scottsdale: you've built a $2 million business and your website looks like it was made in 2019.</strong> You know it. Your clients notice. But you're too busy running your business to fix it — and every agency wants $25,000 upfront and disappears after launch.<br><br>We do something different. Monthly fee, same as software. My background is enterprise CS at GitHub managing $25M portfolios for Fortune 100 companies. I bring that same discipline to businesses like yours.<br><br><strong>If your site doesn't rank page 1 for your top 3 keywords within 6 months, we work free until it does. That's how confident we are."</strong></div>
+    </div>
   </div>
-  <div class="oi2"><h3 style="color:var(--color-text-info);margin-bottom:8px">First 5 clients: where to find them this week</h3><ol style="list-style:none"><li style="font-size:12px;color:var(--color-text-secondary);padding:3px 0;display:flex;gap:7px"><span style="color:var(--color-text-info);font-weight:600">1.</span>Search "med spa Scottsdale" — find owners on page 2–4 of Google. Their ranking gap is your opening pitch.</li><li style="font-size:12px;color:var(--color-text-secondary);padding:3px 0;display:flex;gap:7px"><span style="color:var(--color-text-info);font-weight:600">2.</span>Scottsdale Area Association of Realtors (SAAR) member list — LinkedIn outreach to independent agents with 50+ reviews but bad sites.</li><li style="font-size:12px;color:var(--color-text-secondary);padding:3px 0;display:flex;gap:7px"><span style="color:var(--color-text-info);font-weight:600">3.</span>Your existing network. Who do you know in Scottsdale's business community from Gilbert/PHX?</li><li style="font-size:12px;color:var(--color-text-secondary);padding:3px 0;display:flex;gap:7px"><span style="color:var(--color-text-info);font-weight:600">4.</span>BNI chapters in Scottsdale — one referral from a well-placed accountant opens 10 doors.</li><li style="font-size:12px;color:var(--color-text-secondary);padding:3px 0;display:flex;gap:7px"><span style="color:var(--color-text-info);font-weight:600">5.</span>Post 3 LinkedIn articles: "What Scottsdale luxury businesses get wrong about digital presence."</li></ol></div>
-</div>
 
-<div id="p-roadmap" class="pane">
-  <div class="eyebrow">Execution plan</div>
-  <h2>90-day launch roadmap</h2>
-  <div class="rmp"><div><div class="rmt">Week 1–2</div><div class="rmg">Foundation</div></div><ul class="rml"><li>Register LLC in AZ — $50 via AZ Corp Commission online</li><li>Set up Stripe + Mercury bank account (free, startup-friendly)</li><li>IT: Webflow/Framer workspace, Claude API, Cloudflare org, Notion template</li><li>Tommy: post first LinkedIn article on Scottsdale digital presence</li><li>Build branded proposal deck in Canva/Pitch — 10 slides, all 3 tiers</li><li>IT builds internal Claude content tool: brand voice doc → 1-click content gen</li></ul></div>
-  <div class="rmp"><div><div class="rmt">Week 3–4</div><div class="rmg">First client hunt</div></div><ul class="rml"><li>Identify 50 target businesses via Google + Ahrefs + LinkedIn</li><li>Cold outreach: 10 DMs/emails per day. Med-spas and luxury realtors first.</li><li>Build your own agency website (IT builds, Claude writes copy) — proof of concept</li><li>Offer 2 pilot clients a free 14-day trial in exchange for testimonial + case study</li><li>Set up Quad Chart template in Notion — ready for first client day 1</li></ul></div>
-  <div class="rmp"><div><div class="rmt">Month 2</div><div class="rmg">First revenue</div></div><ul class="rml"><li>Close first 2–3 paying clients (target: 1 Authority, 1 Presence, 1 pilot converting)</li><li>Run full onboarding workflow — document every friction point</li><li>Deliver first QBR — record it and use as a sales asset</li><li>Post 2x/week on LinkedIn. Share real client results (with permission).</li><li>Ask happy clients for referrals — offer 1-month credit per referral that converts</li></ul></div>
-  <div class="rmp"><div><div class="rmt">Month 3</div><div class="rmg">Momentum</div></div><ul class="rml"><li>Target: 5–6 clients, $12,500–$15,000 MRR</li><li>Refine delivery playbook based on first 60 days of learnings</li><li>Hire first VA (part-time, $15–20/hr) for content scheduling + minor updates</li><li>Join 1 Scottsdale BNI chapter</li></ul></div>
-  <div class="rmp"><div><div class="rmt">Month 6</div><div class="rmg">Proof of model</div></div><ul class="rml"><li>Target: 10–12 clients, $25,000–$30,000 MRR</li><li>Raise prices — new clients start at the tier above their natural fit</li><li>Document 3 case studies with real numbers: traffic, leads, keyword rankings</li></ul></div>
-  <div class="section-divider">Risk register</div>
-  <div class="risk"><span class="rb rh">High</span><div><div class="rtit">Client churn if SEO doesn't show results in 90 days</div><div class="rdsc">Set realistic expectations upfront (6-month timeline). Show quick wins in first 30 days: site speed, UX, chatbot. Tommy's QBR cadence is the retention engine.</div></div></div>
-  <div class="risk"><span class="rb rh">High</span><div><div class="rtit">IT partner departure or conflict</div><div class="rdsc">Formalize the partnership with an operating agreement before launch. Agree on equity split. Document all client credentials in shared 1Password vault.</div></div></div>
-  <div class="risk"><span class="rb rm">Medium</span><div><div class="rtit">Slow sales pipeline in months 1–3</div><div class="rdsc">Start outreach Day 1 — before everything is built. Offer 2 pilot clients for case studies. LinkedIn content is the long-game lead gen that compounds.</div></div></div>
-  <div class="risk"><span class="rb rm">Medium</span><div><div class="rtit">Claude API quality issues in client content</div><div class="rdsc">Tommy reviews ALL Claude output before delivery. Build a content QA checklist. For regulated industries (wealth, medical), add an explicit compliance review step.</div></div></div>
-  <div class="risk"><span class="rb rl">Low</span><div><div class="rtit">Competition from larger agencies</div><div class="rdsc">Your moat: local presence, Fortune 100 CS methodology, QBR culture. Big agencies with offshore delivery don't do monthly Quad Chart QBRs. You do.</div></div></div>
-</div>
+  <!-- TARGETS -->
+  <div id="p-targets" class="pane">
+    <div class="eyebrow">Ideal client profile</div>
+    <h2>Who to sell to in Scottsdale</h2>
+    <p>Target businesses with $1M–$20M revenue, clear premium positioning, and an owner who knows they're leaving money on the table. Avoid startups and price shoppers — they churn.</p>
+    <div class="g2" style="margin:16px 0">
+      <div class="tgt"><div class="ti">Med-spa / aesthetics</div><div class="tb">Luxury med-spas, botox clinics, skin care</div><div class="tp">No online booking, zero SEO, losing clients to competitors who rank higher on Google.</div><div class="tpr">Authority ($3,200/mo) · highest Scottsdale density</div></div>
+      <div class="tgt"><div class="ti">Wealth management</div><div class="tb">Independent RIAs, private wealth advisors</div><div class="tp">Need credible digital presence but compliance-averse. Refer on trust — need to look the part online.</div><div class="tpr">Authority–Dominance ($3,200–6,500/mo) · high LTV</div></div>
+      <div class="tgt"><div class="ti">Luxury real estate</div><div class="tb">Independent luxury agents, boutique brokerages</div><div class="tp">Zillow owns their identity. Need their own brand to capture off-market buyers and sellers.</div><div class="tpr">Authority ($3,200/mo) + drone photography upsell</div></div>
+      <div class="tgt"><div class="ti">Custom home builders</div><div class="tb">High-end contractors, architects, interior designers</div><div class="tp">Word-of-mouth business losing deals because their site doesn't match their $5M homes.</div><div class="tpr">Dominance ($6,500/mo) + drone shoots ($1,200/each)</div></div>
+      <div class="tgt"><div class="ti">Boutique fitness</div><div class="tb">Private training, Pilates, elite martial arts studios</div><div class="tp">Generic Mindbody sites with no brand differentiation. Losing affluent clients to better-looking competitors.</div><div class="tpr">Presence–Authority ($1,497–3,200/mo)</div></div>
+      <div class="tgt"><div class="ti">Private medical</div><div class="tb">Concierge medicine, longevity clinics, plastic surgeons</div><div class="tp">$10K+ patient LTV but terrible digital presence. One new patient from SEO = 6+ months of fees paid.</div><div class="tpr">Dominance ($6,500/mo) · highest ROI category</div></div>
+    </div>
+    <div class="infobox">
+      <h3>First 5 clients: where to find them this week</h3>
+      <ol>
+        <li><span class="n">1.</span>Search "med spa Scottsdale" — find owners on page 2–4 of Google. Their ranking gap is your opening pitch.</li>
+        <li><span class="n">2.</span>Scottsdale Area Association of Realtors (SAAR) member list — LinkedIn outreach to independent agents with 50+ reviews but bad sites.</li>
+        <li><span class="n">3.</span>Your existing network. Who do you know in Scottsdale's business community from Gilbert/PHX?</li>
+        <li><span class="n">4.</span>BNI chapters in Scottsdale — one referral from a well-placed accountant opens 10 doors.</li>
+        <li><span class="n">5.</span>Post 3 LinkedIn articles: "What Scottsdale luxury businesses get wrong about digital presence."</li>
+      </ol>
+    </div>
+  </div>
 
-</div>
+  <!-- ROADMAP -->
+  <div id="p-roadmap" class="pane">
+    <div class="eyebrow">Execution plan</div>
+    <h2>90-day launch roadmap</h2>
+    <div class="rmp"><div><div class="rmt">Week 1–2</div><div class="rmg">Foundation</div></div><ul class="rml"><li>Register LLC in AZ — $50 via AZ Corp Commission online</li><li>Set up Stripe + Mercury bank account (free, startup-friendly)</li><li>IT: Webflow/Framer workspace, Claude API, Cloudflare org, Notion template</li><li>Tommy: post first LinkedIn article on Scottsdale digital presence</li><li>Build branded proposal deck in Canva/Pitch — 10 slides, all 3 tiers</li><li>IT builds internal Claude content tool: brand voice doc → 1-click content gen</li></ul></div>
+    <div class="rmp"><div><div class="rmt">Week 3–4</div><div class="rmg">First client hunt</div></div><ul class="rml"><li>Identify 50 target businesses via Google + Ahrefs + LinkedIn</li><li>Cold outreach: 10 DMs/emails per day. Med-spas and luxury realtors first.</li><li>Build your own agency website (IT builds, Claude writes copy) — proof of concept</li><li>Offer 2 pilot clients a free 14-day trial in exchange for testimonial + case study</li><li>Set up Quad Chart template in Notion — ready for first client day 1</li></ul></div>
+    <div class="rmp"><div><div class="rmt">Month 2</div><div class="rmg">First revenue</div></div><ul class="rml"><li>Close first 2–3 paying clients (1 Authority, 1 Presence, 1 pilot converting)</li><li>Run full onboarding workflow — document every friction point</li><li>Deliver first QBR — record it and use as a sales asset</li><li>Post 2x/week on LinkedIn. Share real client results (with permission).</li><li>Ask happy clients for referrals — offer 1-month credit per referral that converts</li></ul></div>
+    <div class="rmp"><div><div class="rmt">Month 3</div><div class="rmg">Momentum</div></div><ul class="rml"><li>Target: 5–6 clients, $12,500–$15,000 MRR</li><li>Refine delivery playbook based on first 60 days of learnings</li><li>Hire first VA (part-time, $15–20/hr) for content scheduling + minor updates</li><li>Join 1 Scottsdale BNI chapter</li></ul></div>
+    <div class="rmp"><div><div class="rmt">Month 6</div><div class="rmg">Proof of model</div></div><ul class="rml"><li>Target: 10–12 clients, $25,000–$30,000 MRR</li><li>Raise prices — new clients start at the tier above their natural fit</li><li>Document 3 case studies with real numbers: traffic, leads, keyword rankings</li></ul></div>
+    <div class="divider">Risk register</div>
+    <div class="risk"><span class="rb rh">High</span><div><div class="rtit">Client churn if SEO doesn't show results in 90 days</div><div class="rdsc">Set realistic expectations upfront (6-month timeline). Show quick wins first 30 days: speed, UX, chatbot. Tommy's QBR cadence is the retention engine.</div></div></div>
+    <div class="risk"><span class="rb rh">High</span><div><div class="rtit">IT partner departure or conflict</div><div class="rdsc">Formalize partnership with an operating agreement before launch. Agree equity split. Document all client credentials in shared 1Password vault.</div></div></div>
+    <div class="risk"><span class="rb rm">Medium</span><div><div class="rtit">Slow sales pipeline in months 1–3</div><div class="rdsc">Start outreach Day 1 — before everything is built. Offer 2 pilots for case studies. LinkedIn content is the long-game lead gen that compounds.</div></div></div>
+    <div class="risk"><span class="rb rm">Medium</span><div><div class="rtit">Claude API quality issues in client content</div><div class="rdsc">Tommy reviews ALL Claude output before delivery. Build a content QA checklist. For regulated industries (wealth, medical), add an explicit compliance review step.</div></div></div>
+    <div class="risk"><span class="rb rl">Low</span><div><div class="rtit">Competition from larger agencies</div><div class="rdsc">Your moat: local presence, Fortune 100 CS methodology, monthly QBR culture. Big agencies with offshore delivery don't do Quad Chart QBRs. You do.</div></div></div>
+  </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+</div><!-- /body -->
+
 <script>
 function sw(id, el) {
-  document.querySelectorAll('.pane').forEach(p => p.classList.remove('on'));
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('on'));
+  document.querySelectorAll('.pane').forEach(function(p){ p.classList.remove('on'); });
+  document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('on'); });
   document.getElementById('p-' + id).classList.add('on');
   el.classList.add('on');
   if (id === 'financials' && !window._chartDone) buildChart();
 }
 function buildChart() {
   window._chartDone = true;
-  const L = ['M1','M2','M3','M4','M5','M6','M7','M8','M9','M10','M11','M12','M13','M14','M15','M16','M17','M18'];
-  const MRR = [0,3000,7500,10000,13500,17500,20000,22000,25000,28000,32000,35000,42000,50000,58000,65000,70000,75000];
-  const SU  = [2500,5000,7500,2500,5000,5000,2500,0,5000,2500,5000,2500,5000,5000,2500,5000,2500,5000];
+  var L  = ['M1','M2','M3','M4','M5','M6','M7','M8','M9','M10','M11','M12','M13','M14','M15','M16','M17','M18'];
+  var MR = [0,3000,7500,10000,13500,17500,20000,22000,25000,28000,32000,35000,42000,50000,58000,65000,70000,75000];
+  var SU = [2500,5000,7500,2500,5000,5000,2500,0,5000,2500,5000,2500,5000,5000,2500,5000,2500,5000];
   new Chart(document.getElementById('rc'), {
-    type:'bar',
-    data:{ labels:L, datasets:[
-      {label:'MRR',data:MRR,backgroundColor:'#C9A96E',borderRadius:3},
-      {label:'Setup fees',data:SU,backgroundColor:'#b4b2a9',borderRadius:3}
-    ]},
-    options:{
-      responsive:true, maintainAspectRatio:false,
-      plugins:{legend:{display:false}, tooltip:{callbacks:{label:c=>' $'+c.parsed.y.toLocaleString()}}},
-      scales:{
-        x:{grid:{display:false},ticks:{font:{size:10},color:'#888780',autoSkip:false,maxRotation:0}},
-        y:{grid:{color:'rgba(128,128,128,0.1)'},ticks:{font:{size:10},color:'#888780',callback:v=>'$'+(v>=1000?Math.round(v/1000)+'K':v)}}
+    type: 'bar',
+    data: {
+      labels: L,
+      datasets: [
+        { label: 'MRR', data: MR, backgroundColor: '#C9A96E', borderRadius: 4 },
+        { label: 'Setup fees', data: SU, backgroundColor: '#b4b2a9', borderRadius: 4 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: function(c){ return ' $' + c.parsed.y.toLocaleString(); } } } },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { size: 10, family: 'Inter, sans-serif' }, color: '#6B6760', autoSkip: false, maxRotation: 0 } },
+        y: { grid: { color: 'rgba(0,0,0,0.05)' }, ticks: { font: { size: 10, family: 'Inter, sans-serif' }, color: '#6B6760', callback: function(v){ return '$' + (v >= 1000 ? Math.round(v/1000) + 'K' : v); } } }
       }
     }
   });
 }
 </script>
+</body>
+</html>
